@@ -55,35 +55,76 @@
   </div>
   <div class="card">
     <div>
-      <h1 id="titulo">Te invitan a CAC</h1>
-      <p class="sub" id="sub">CAC sigue tus sesiones de Claude Code. Con la asociación, tus reportes de error llegan a una base común; tus sesiones no salen nunca de tu equipo.</p>
+      <h1 id="titulo" data-i18n>Te invitan a CAC</h1>
+      <p class="sub" id="sub" data-i18n>CAC sigue tus sesiones de Claude Code. Con la asociación, tus reportes de error llegan a una base común; tus sesiones no salen nunca de tu equipo.</p>
     </div>
-    <p class="warn" id="sin" hidden>Este enlace no trae ninguna invitación (puede que se cortara al copiarlo). Pídele otra a quien administra la asociación; mientras, puedes instalar CAC.</p>
+    <p class="warn" id="sin" hidden data-i18n>Este enlace no trae ninguna invitación (puede que se cortara al copiarlo). Pídele otra a quien administra la asociación; mientras, puedes instalar CAC.</p>
     <ol>
       <li>
-        <h2>Instala CAC</h2>
-        <p>Si ya lo tienes (la 1.0.1 o posterior), sáltate este paso.</p>
-        <a class="btn" id="descargar" href="https://github.com/AngarabagFLP/cac-releases/releases/latest">Descargar CAC</a>
-        <p class="note">Si Windows avisa «Windows protegió su PC», es porque el instalador no va firmado: «Más información» → «Ejecutar de todas formas».</p>
+        <h2 data-i18n>Instala CAC</h2>
+        <p data-i18n>Si ya lo tienes (la 1.0.1 o posterior), sáltate este paso.</p>
+        <a class="btn" id="descargar" data-i18n href="https://github.com/AngarabagFLP/cac-releases/releases/latest">Descargar CAC</a>
+        <p class="note" data-i18n>Si Windows avisa «Windows protegió su PC», es porque el instalador no va firmado: «Más información» → «Ejecutar de todas formas».</p>
       </li>
       <li id="paso-unirse">
-        <h2>Únete</h2>
-        <p id="abrir-texto">Con CAC instalado, pulsa aquí: se abre con la invitación puesta y solo tienes que pulsar «Unirme».</p>
-        <a class="btn primary" id="abrir" href="cac://unirse">Abrir CAC y unirme</a>
+        <h2 data-i18n>Únete</h2>
+        <p id="abrir-texto" data-i18n>Con CAC instalado, pulsa aquí: se abre con la invitación puesta y solo tienes que pulsar «Unirme».</p>
+        <a class="btn primary" id="abrir" data-i18n href="cac://unirse">Abrir CAC y unirme</a>
         <details>
-          <summary>¿No se abre CAC?</summary>
-          <p>Copia el código y pégalo en CAC: Configuración → Asociación → «Unirme con una invitación».</p>
-          <button class="btn" id="copiar" type="button">Copiar el código</button>
+          <summary data-i18n>¿No se abre CAC?</summary>
+          <p data-i18n>Copia el código y pégalo en CAC: Configuración → Asociación → «Unirme con una invitación».</p>
+          <button class="btn" id="copiar" type="button" data-i18n>Copiar el código</button>
           <code id="codigo"></code>
         </details>
       </li>
     </ol>
   </div>
-  <footer>Invitación de CAC · el código solo lo ve esta página: no se manda a ningún sitio.</footer>
+  <footer data-i18n>Invitación de CAC · el código solo lo ve esta página: no se manda a ningún sitio.</footer>
 </main>
 <script>
   // Si cambia lo de detrás de «#» sin recargar (se pega otro enlace en la misma pestaña), se vuelve a leer.
   window.addEventListener('hashchange', function () { location.reload(); });
+  // Idioma: el del navegador («es…» → español, tal cual está escrita la página; cualquier otro → inglés). Como en CAC,
+  // la clave es el texto en español: los elementos con «data-i18n» se traducen con su propio texto, y lo que se escribe
+  // desde aquí pasa por t() (las variables, entre llaves).
+  var EN = {
+    "Invitación a CAC": "CAC invitation",
+    "Te invitan a CAC": "You are invited to CAC",
+    "CAC sigue tus sesiones de Claude Code. Con la asociación, tus reportes de error llegan a una base común; tus sesiones no salen nunca de tu equipo.": "CAC follows your Claude Code sessions. With the association, your error reports go to a shared database; your sessions never leave your computer.",
+    "Este enlace no trae ninguna invitación (puede que se cortara al copiarlo). Pídele otra a quien administra la asociación; mientras, puedes instalar CAC.": "This link does not include an invitation (it may have been cut off when copied). Ask the association admin for another one; meanwhile, you can install CAC.",
+    "Instala CAC": "Install CAC",
+    "Si ya lo tienes (la 1.0.1 o posterior), sáltate este paso.": "If you already have it (1.0.1 or later), skip this step.",
+    "Descargar CAC": "Download CAC",
+    "Descargar CAC {version}": "Download CAC {version}",
+    "Si Windows avisa «Windows protegió su PC», es porque el instalador no va firmado: «Más información» → «Ejecutar de todas formas».": "If Windows shows “Windows protected your PC”, it is because the installer is not signed: “More info” → “Run anyway”.",
+    "Únete": "Join",
+    "Con CAC instalado, pulsa aquí: se abre con la invitación puesta y solo tienes que pulsar «Unirme».": "With CAC installed, click here: it opens with the invitation filled in and you just have to click “Join”.",
+    "Con CAC instalado, pulsa aquí: se abre con la invitación puesta; escribe tu nombre y pulsa «Unirme».": "With CAC installed, click here: it opens with the invitation filled in; type your name and click “Join”.",
+    "Abrir CAC y unirme": "Open CAC and join",
+    "¿No se abre CAC?": "CAC does not open?",
+    "Copia el código y pégalo en CAC: Configuración → Asociación → «Unirme con una invitación».": "Copy the code and paste it into CAC: Settings → Association → “Join with an invitation”.",
+    "Copiar el código": "Copy the code",
+    "Copiado": "Copied",
+    "Invitación de CAC · el código solo lo ve esta página: no se manda a ningún sitio.": "CAC invitation · only this page sees the code: it is not sent anywhere.",
+    "Os invitan a la asociación «{a}» (grupo «{g}»)": "You are invited to the “{a}” association (“{g}” group)",
+    "{n}, te invitan a la asociación «{a}»": "{n}, you are invited to the “{a}” association",
+    "Te invitan a la asociación «{a}»": "You are invited to the “{a}” association",
+    "Invitación a «{a}» · CAC": "Invitation to “{a}” · CAC"
+  };
+  var LANG = (function () {
+    var l = String(navigator.language || '').trim();
+    return !l || /^es\b/i.test(l) || /^es[-_]/i.test(l) ? 'es' : 'en';
+  })();
+  function t(es, vars) {
+    var s = LANG === 'en' && EN[es] || es;
+    return vars ? s.replace(/\{(\w+)\}/g, function (m, k) { return k in vars ? String(vars[k]) : m; }) : s;
+  }
+  if (LANG === 'en') {
+    document.documentElement.lang = 'en';
+    document.title = t(document.title);
+    var tr = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < tr.length; i++) tr[i].textContent = t(tr[i].textContent);
+  }
   (function () {
     var REPO = 'AngarabagFLP/cac-releases';
     var text = '';
@@ -107,14 +148,15 @@
         if (inv && typeof inv.a === 'string') {
           // Un enlace para un grupo del chat (desde la 1.0.8): cada uno pone su nombre al unirse.
           var grupo = typeof inv.g === 'string' && inv.g;
-          $('titulo').textContent = grupo ? 'Os invitan a la asociación «' + inv.a + '» (grupo «' + inv.g + '»)'
-            : (typeof inv.n === 'string' && inv.n ? inv.n + ', te' : 'Te') + ' invitan a la asociación «' + inv.a + '»';
-          if (grupo) $('abrir-texto').textContent = 'Con CAC instalado, pulsa aquí: se abre con la invitación puesta; escribe tu nombre y pulsa «Unirme».';
-          document.title = 'Invitación a «' + inv.a + '» · CAC';
+          $('titulo').textContent = grupo ? t('Os invitan a la asociación «{a}» (grupo «{g}»)', { a: inv.a, g: inv.g })
+            : typeof inv.n === 'string' && inv.n ? t('{n}, te invitan a la asociación «{a}»', { n: inv.n, a: inv.a })
+            : t('Te invitan a la asociación «{a}»', { a: inv.a });
+          if (grupo) $('abrir-texto').textContent = t('Con CAC instalado, pulsa aquí: se abre con la invitación puesta; escribe tu nombre y pulsa «Unirme».');
+          document.title = t('Invitación a «{a}» · CAC', { a: inv.a });
         }
       } catch (e) { /* el título genérico vale */ }
       $('copiar').addEventListener('click', function () {
-        var done = function () { $('copiar').textContent = 'Copiado'; setTimeout(function () { $('copiar').textContent = 'Copiar el código'; }, 2500); };
+        var done = function () { $('copiar').textContent = t('Copiado'); setTimeout(function () { $('copiar').textContent = t('Copiar el código'); }, 2500); };
         if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () { selectCode(); });
         else selectCode();
       });
@@ -131,7 +173,7 @@
         var asset = j && (j.assets || []).filter(function (a) { return /\.exe$/i.test(a.name); })[0];
         if (!asset) return;
         $('descargar').href = asset.browser_download_url;
-        $('descargar').textContent = 'Descargar CAC ' + String(j.tag_name || '').replace(/^v/, '');
+        $('descargar').textContent = t('Descargar CAC {version}', { version: String(j.tag_name || '').replace(/^v/, '') });
       })
       .catch(function () { /* se queda la página de las versiones */ });
   })();
